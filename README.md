@@ -1,5 +1,7 @@
 # DSH Remote Access
 
+GitHub: https://github.com/SsuJojo/dsh-remote-access
+
 一个 DSH 插件，把桌面版 DeepSeek Harness 的 WebUI（随机 `127.0.0.1` 端口）映射到一个固定的 Tailscale 可达地址，并提供设置面板、启动安装提示和移动端修复。
 
 ## 功能
