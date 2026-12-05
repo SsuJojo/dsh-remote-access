@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Remote access",
+    "description": "Expose the desktop DSH WebUI on a fixed Tailscale address, with integrated mobile optimization and an in-app settings panel."
+  }
+}

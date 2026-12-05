@@ -1,0 +1,15 @@
+- insert:
+    - id: dsh-remote-access
+      name: '@local/dsh-remote-access'
+      config:
+        enabled: 'true'
+        bindHost: '100.72.54.81'
+        bindPort: 3080
+        targetHost: '127.0.0.1'
+        launchToken: ''
+        pinLaunchToken: 'false'
+        trustedHostsCsv: ''
+        registerTrustedHosts: 'true'
+        responseCompression: 'true'
+        sessionDeleteRoute: 'true'
+        writeStateFile: 'true'

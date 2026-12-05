@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "远程访问",
+    "description": "把桌面版 DSH WebUI 映射到固定的 Tailscale 地址，内置移动端适配和插件设置面板。"
+  }
+}
