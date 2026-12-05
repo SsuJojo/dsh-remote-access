@@ -46,7 +46,7 @@ window.__ModuleLoader__.load({
       unavailable: 'Not loaded.', save: 'Save', saving: 'Saving...',
       saveFailed: 'Not accepted; values kept for editing.', invalidNumber: 'Enter a number.',
       installTitle: 'Install mobile adaptation',
-      installBody: 'Remote access works best with dsh-web-mobile installed. Install or enable the latest version; this plugin will not modify its code.',
+      installBody: 'Remote access works best with dsh-web-mobile installed. Install or enable the latest version for touch layout, keyboard lift, and phone navigation.',
       installButton: 'Install / enable dsh-web-mobile', maybeLater: 'Later',
       installing: 'Working...', installDone: 'Done. Reload is recommended.',
       installFailed: 'Could not complete automatically. Open Plugins and install dsh-web-mobile.',
@@ -54,7 +54,7 @@ window.__ModuleLoader__.load({
 
     const zh = {
       title: '远程访问',
-      description: '桌面版 WebUI 的固定 Tailscale 端口；移动端适配由原版 dsh-web-mobile 提供，本插件不修改它。',
+      description: '桌面版 WebUI 的固定 Tailscale 端口；移动端适配由原版 dsh-web-mobile 提供。',
       enabled: '启用转发', enabledHint: '只填 true 或 false；其它值会停止转发。',
       bindHost: '绑定 IP', bindHostHint: '具体本机 IP，例如 100.72.54.81。',
       bindPort: '绑定端口', bindPortHint: '暴露给 Tailscale 的固定端口，例如 3080。',
@@ -68,7 +68,7 @@ window.__ModuleLoader__.load({
       unavailable: '未加载。', save: '保存', saving: '保存中...',
       saveFailed: '未被接受，已保留供修改。', invalidNumber: '请填数字。',
       installTitle: '安装移动端适配',
-      installBody: '建议安装 dsh-web-mobile，以获得触屏布局、键盘顶起和手机导航。本插件不会修改它的代码。',
+      installBody: '建议安装 dsh-web-mobile，以获得触屏布局、键盘顶起和手机导航。',
       installButton: '安装 / 启用 dsh-web-mobile', maybeLater: '稍后',
       installing: '处理中...', installDone: '已完成。建议刷新页面。',
       installFailed: '无法自动完成。请打开插件页安装 dsh-web-mobile。',

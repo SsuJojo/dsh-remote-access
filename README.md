@@ -13,7 +13,6 @@ GitHub: https://github.com/SsuJojo/dsh-remote-access
 - 启动时检查 `dsh-web-mobile` 是否已安装并启用；没有则弹窗提示，支持一键安装/启用最新版本。
 - 对 registry 安装的 `dsh-web-mobile` 做每日一次最新版本检查和自动更新。
 - 本插件自己的移动端修复：软键盘回车发送；`Shift+Enter` 仍换行。
-- 不修改 `dsh-web-mobile`：触屏布局、键盘顶起、响应压缩、会话删除接口均由原版插件提供。
 - 插件设置面板：插件页 →「远程访问」。
 
 ## 安装
@@ -23,7 +22,7 @@ GitHub: https://github.com/SsuJojo/dsh-remote-access
 3. 启用 `@local/dsh-remote-access`。
 4. 首次启动时，按弹窗提示安装或启用 `dsh-web-mobile`。
 
-也可以先手动安装 `dsh-web-mobile`；本插件不会修改它的代码。
+也可以先手动安装 `dsh-web-mobile`。
 
 ## 设置项
 
@@ -50,8 +49,6 @@ http://<bind-ip>:<bind-port>/?token=<launch-key>
 ```
 
 如果没固定 key，首次仍需从桌面端 WebUI 地址栏拿到当前 token；cookie 有效期内不用重复带 token。
-
-只在 Tailscale 网络内使用这个地址，不要把 token 或 URL 发到公网。
 
 ## 诊断
 
