@@ -19,7 +19,7 @@ GitHub: https://github.com/SsuJojo/dsh-remote-access
 
 1. 打开 DSH → 插件 → 添加插件 → 本地目录。
 2. 选择本仓库根目录（包含 `package.json` 的这一层）。
-3. 启用 `@local/dsh-remote-access`。
+3. 启用 `dsh-remote-access`。
 4. 首次启动时，按弹窗提示安装或启用 `dsh-web-mobile`。
 
 也可以先手动安装 `dsh-web-mobile`。
@@ -29,7 +29,7 @@ GitHub: https://github.com/SsuJojo/dsh-remote-access
 | 项 | 默认值 | 说明 |
 |---|---|---|
 | Enable relay | `true` | 是否启动端口转发 |
-| Bind IP | `100.72.54.81` | 具体本机 IP；DSH 不允许 `0.0.0.0` 之类通配地址 |
+| Bind IP | `127.0.0.1` | 具体本机 IP；DSH 不允许 `0.0.0.0` 之类通配地址。设为 Tailscale 地址后可远程访问 |
 | Bind port | `3080` | 暴露给 Tailscale 的固定端口 |
 | Target host | `127.0.0.1` | 桌面 WebUI 的回环地址 |
 | Launch key | 空 | 43 位 base64url token；当成密码 |

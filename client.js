@@ -1,8 +1,8 @@
-// @local/dsh-remote-access — browser half.
+// dsh-remote-access — browser half.
 // Own code only: fixed-port relay settings, startup install nudge, auto-update
 // check, and mobile Enter-to-send. dsh-web-mobile stays unmodified.
 window.__ModuleLoader__.load({
-  id: '@local/dsh-remote-access',
+  id: 'dsh-remote-access',
   factory: (require) => {
     const React = require('react')
     const h = React.createElement
@@ -34,7 +34,7 @@ window.__ModuleLoader__.load({
       title: 'Remote access',
       description: 'Fixed Tailscale port for the desktop WebUI. Mobile UI stays in the unmodified dsh-web-mobile plugin.',
       enabled: 'Enable relay', enabledHint: 'Exactly true or false; any other value stops the relay.',
-      bindHost: 'Bind IP', bindHostHint: 'Concrete local IP, e.g. 100.72.54.81.',
+      bindHost: 'Bind IP', bindHostHint: 'Concrete local IP, e.g. 100.64.0.1.',
       bindPort: 'Bind port', bindPortHint: 'Fixed Tailscale port, e.g. 3080.',
       targetHost: 'Target host', targetHostHint: 'Loopback host; normally 127.0.0.1.',
       launchToken: 'Launch key', launchTokenHint: '43-character base64url token; treat it as a password.',
@@ -56,7 +56,7 @@ window.__ModuleLoader__.load({
       title: '远程访问',
       description: '桌面版 WebUI 的固定 Tailscale 端口；移动端适配由原版 dsh-web-mobile 提供。',
       enabled: '启用转发', enabledHint: '只填 true 或 false；其它值会停止转发。',
-      bindHost: '绑定 IP', bindHostHint: '具体本机 IP，例如 100.72.54.81。',
+      bindHost: '绑定 IP', bindHostHint: '具体本机 IP，例如 100.64.0.1。',
       bindPort: '绑定端口', bindPortHint: '暴露给 Tailscale 的固定端口，例如 3080。',
       targetHost: '目标主机', targetHostHint: '回环地址，通常是 127.0.0.1。',
       launchToken: '启动 Key', launchTokenHint: '43 位 base64url token，当成密码看待。',

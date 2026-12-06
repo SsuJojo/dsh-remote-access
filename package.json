@@ -1,9 +1,9 @@
 {
-  "name": "@local/dsh-remote-access",
+  "name": "dsh-remote-access",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Expose the desktop DSH WebUI on a fixed Tailscale-reachable port, with integrated mobile UI and a settings panel.",
+  "description": "Expose the desktop DSH WebUI on a fixed port, with an in-app settings panel, install prompt, and mobile fixes.",
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
@@ -32,6 +32,7 @@
       "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-api-remotes",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-plugin-manager"

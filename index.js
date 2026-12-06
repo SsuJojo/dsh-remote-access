@@ -1,4 +1,4 @@
-// @local/dsh-remote-access — host half.
+// dsh-remote-access — host half.
 // Exposes the desktop DSH WebUI on a fixed, Tailscale-reachable TCP port and
 // manages browser auth policy. Mobile UI itself is provided by the unmodified
 // dsh-web-mobile plugin; this plugin only adds its own fixes and prompts.
@@ -29,12 +29,12 @@ function resolveSchemastery() {
 
 const z = resolveSchemastery()
 
-export const name = '@local/dsh-remote-access'
+export const name = 'dsh-remote-access'
 
 /** Settings exposed in Plugins → Remote access. String booleans keep the form simple. */
 export const Config = z.object({
   enabled: z.string().default('true').volatile(),
-  bindHost: z.string().default('100.72.54.81').volatile(),
+  bindHost: z.string().default('127.0.0.1').volatile(),
   bindPort: z.number().step(1).min(1).max(65535).default(3080).volatile(),
   targetHost: z.string().default('127.0.0.1').volatile(),
   launchToken: z.string().default('').volatile(),
@@ -57,7 +57,7 @@ function truthy(value) {
 function snapshot(config) {
   return {
     enabled: truthy(config.enabled),
-    bindHost: String(val(config.bindHost) ?? '100.72.54.81').trim(),
+    bindHost: String(val(config.bindHost) ?? '127.0.0.1').trim(),
     bindPort: Number(val(config.bindPort) ?? 3080),
     targetHost: String(val(config.targetHost) ?? '127.0.0.1').trim(),
     launchToken: String(val(config.launchToken) ?? '').trim(),
