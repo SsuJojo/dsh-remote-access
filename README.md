@@ -29,16 +29,18 @@ GitHub: https://github.com/SsuJojo/dsh-remote-access
 | 项 | 默认值 | 说明 |
 |---|---|---|
 | Enable relay | `true` | 是否启动端口转发 |
-| Bind IP | `127.0.0.1` | 具体本机 IP；DSH 不允许 `0.0.0.0` 之类通配地址。设为 Tailscale 地址后可远程访问 |
-| Bind port | `3080` | 暴露给 Tailscale 的固定端口 |
+| Bind IP | `0.0.0.0` | 监听地址。`0.0.0.0` 监听所有网卡；填具体 IP 则只监听该地址 |
+| Bind port | `3080` | 暴露给远程的固定端口 |
 | Target host | `127.0.0.1` | 桌面 WebUI 的回环地址 |
 | Launch key | 空 | 43 位 base64url token；当成密码 |
 | Pin launch key | `false` | 是否用上面的 token 覆盖进程启动 token；需重启桌面端生效 |
-| Trusted hosts | 空 | 逗号分隔的额外 `host:port`；绑定 IP:端口自动加入 |
+| Trusted hosts | 空 | 浏览器实际访问的 `host:port`，逗号分隔。**绑定 `0.0.0.0` 时必填**，例如 `100.64.0.1:3080` |
 | Register trusted hosts | `true` | 把 Host 推入当前连接安全策略 |
 | Write state file | `true` | 写 `~/.dsh/dsh-remote-access.state` 便于诊断 |
 
 布尔项用字符串 `true` / `false`，请只填这两个值；其它写法会被当作 `false`。启动 Key 必须是 43 位 base64url 字符，非法值只会记日志并跳过固定。
+
+**关于绑定 IP 与可信 Host**：DSH 会校验每个请求的 `Host`，只放行回环地址、监听地址和「可信 Host」名单。浏览器发出的是你实际访问的地址（如 `100.64.0.1:3080`），而不是 `0.0.0.0`，所以用通配地址绑定时，必须把真实访问地址填进「Trusted hosts」，否则请求会被拒绝（403）。如果 Bind IP 填的是具体 IP，它会自动加入可信名单，无需再填。
 
 ## 手机访问
 

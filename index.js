@@ -31,10 +31,22 @@ const z = resolveSchemastery()
 
 export const name = 'dsh-remote-access'
 
+/**
+ * Wildcard listen addresses. A browser never sends these as its Host header
+ * (it sends the concrete IP it dialed), so registering them in the DSH
+ * trustedHosts fence would authorize nothing. They are therefore skipped and
+ * the real access address must come from `trustedHostsCsv`.
+ */
+const WILDCARD_HOSTS = new Set(['0.0.0.0', '::', '[::]'])
+
+function isWildcardHost(host) {
+  return WILDCARD_HOSTS.has(host)
+}
+
 /** Settings exposed in Plugins → Remote access. String booleans keep the form simple. */
 export const Config = z.object({
   enabled: z.string().default('true').volatile(),
-  bindHost: z.string().default('127.0.0.1').volatile(),
+  bindHost: z.string().default('0.0.0.0').volatile(),
   bindPort: z.number().step(1).min(1).max(65535).default(3080).volatile(),
   targetHost: z.string().default('127.0.0.1').volatile(),
   launchToken: z.string().default('').volatile(),
@@ -57,7 +69,7 @@ function truthy(value) {
 function snapshot(config) {
   return {
     enabled: truthy(config.enabled),
-    bindHost: String(val(config.bindHost) ?? '127.0.0.1').trim(),
+    bindHost: String(val(config.bindHost) ?? '0.0.0.0').trim(),
     bindPort: Number(val(config.bindPort) ?? 3080),
     targetHost: String(val(config.targetHost) ?? '127.0.0.1').trim(),
     launchToken: String(val(config.launchToken) ?? '').trim(),
@@ -75,7 +87,11 @@ function log(ctx, level, message) {
 }
 
 function hostsFromCsv(text, bindHost, bindPort) {
-  const entries = new Set([`${bindHost}:${bindPort}`])
+  const entries = new Set()
+  // A concrete bind IP is the address a remote browser dials, so trust it on
+  // any port. A wildcard binds every interface but names no Host a browser
+  // sends; trusting "0.0.0.0" would be a no-op grant, so it is skipped.
+  if (!isWildcardHost(bindHost) && bindHost !== '') entries.add(`${bindHost}:${bindPort}`)
   for (const raw of String(text ?? '').split(',')) {
     const item = raw.trim()
     if (item !== '') entries.add(item)
@@ -192,6 +208,12 @@ function configureConnection(ctx, getConfig) {
         }
       }
       if (changed) log(ctx, 'info', `[dsh-remote-access] trusted hosts: ${wanted.join(', ')}`)
+      // With a wildcard bind nothing names the concrete address, so the user
+      // must declare it or the DSH Host fence answers 403 to every remote hit.
+      if (wanted.length === 0 && isWildcardHost(cfg.bindHost)) {
+        log(ctx, 'warn', '[dsh-remote-access] bind IP is a wildcard; set "Trusted hosts" to the address '
+          + 'you open in the browser (e.g. 100.64.0.1:3080) or remote requests are refused')
+      }
     }
   }
 

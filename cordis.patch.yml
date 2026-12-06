@@ -3,7 +3,7 @@
       name: 'dsh-remote-access'
       config:
         enabled: 'true'
-        bindHost: '127.0.0.1'
+        bindHost: '0.0.0.0'
         bindPort: 3080
         targetHost: '127.0.0.1'
         launchToken: ''
